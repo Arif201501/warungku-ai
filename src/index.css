@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-warung-50: #f0fdf4;
+  --color-warung-100: #dcfce7;
+  --color-warung-500: #22c55e;
+  --color-warung-600: #16a34a;
+  --color-warung-700: #15803d;
+  --color-warung-800: #166534;
+  --color-warung-900: #14532d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-sans);
+}
+
+/* Chat bubbles: baris baru dari agen (teks berisi \n) tetap tampil rapi */
+.chat-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Animasi kecil saat pesan agen muncul */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.msg-in {
+  animation: slide-up 0.25s ease-out;
+}
+
+/* Bar chart mingguan */
+.bar {
+  transition: height 0.4s ease;
+}
