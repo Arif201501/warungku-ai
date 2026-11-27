@@ -60,7 +60,7 @@ const FILLER = new Set([
   'yang', 'ada', 'dan', 'tolong', 'catat', 'catet', 'kemarin', 'kemaren', 'hari', 'ini',
   'tadi', 'pagi', 'siang', 'sore', 'malam', 'di', 'ke', 'dari', 'buat', 'untuk', 'sama',
   'sudah', 'udah', 'lagi', 'aja', 'saja', 'dong', 'ya', 'nih', 'sih', 'nya', 'buah',
-  'rupiah', 'rp', 'per', 'total', 'semua', 'tadi', 'barusan', 'kemarin',
+  'rupiah', 'rp', 'per', 'total', 'semua', 'barusan',
 ])
 
 // ── Katalog barang warung (harga modal & jual per satuan dasar) ──

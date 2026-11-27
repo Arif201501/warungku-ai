@@ -16,7 +16,9 @@ export const LLM_PROVIDERS = {
   gemini: {
     label: 'Google Gemini (gratis)',
     url: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
-    defaultModel: 'gemini-2.0-flash',
+    // Default diperbarui 27 Nov 2026: gemini-2.0-flash sudah pensiun
+    // (API menolaknya); gemini-3.8-flash adalah pengganti yang disarankan API.
+    defaultModel: 'gemini-3.8-flash',
     hint: 'Buat key gratis di Google AI Studio (aistudio.google.com), lalu tempel di sini.',
   },
 }

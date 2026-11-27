@@ -67,6 +67,19 @@ mayoritas belum terdigitalisasi).
 - Runtime: `vite preview` → HTTP 200 untuk index + bundle (257.573 byte), judul + chip contoh ada di bundle.
 - `npm run scan-secrets`: repo BERSIH — tidak ada API key/kredensial di mana pun.
 - **Belum diuji:** render visual di browser sungguhan (tidak ada live browser di lingkungan build) dan panggilan LLM live (butuh key pengguna — sengaja tidak diuji dengan key apa pun). Keduanya dicatat sebagai kekurangan di bawah.
+- Default model Gemini di `src/lib/llm.js` diperbarui 27 Nov 2026 ke
+  `gemini-3.8-flash` — `gemini-2.0-flash` sudah pensiun (ditolak API Gemini).
+
+## Sebelum submit (langkah deploy)
+1. **Rebuild dulu sebelum deploy:** `dist/` saat ini dibuat 27 Nov 07:59,
+   sebelum `base: '/warungku-ai/'` ditambahkan ke `vite.config.js` (08:05) —
+   `dist/index.html` masih memakai path `/assets/...` (root), jadi deploy
+   dari `dist/` ini ke GitHub Pages project site akan 404 untuk JS/CSS.
+   Jalankan `npm run build` ulang setelah push, lalu deploy.
+2. Push repo ke GitHub (`warungku-ai`), deploy ke GitHub Pages / Netlify /
+   Vercel, isi URL live di bawah.
+3. Cek visual di browser sungguhan (layout mobile + chat bubble), lalu rekam
+   video demo 2–4 menit (lihat `demo-video-plan.md`) dan isi URL-nya di bawah.
 
 ## Kekurangan yang diketahui
 1. **Belum ada verifikasi visual di browser sungguhan** — build + bundle + parser terverifikasi, tapi tampilan (layout mobile, chat bubble) belum dilihat mata di browser. Perlu dicek sebelum rekam video demo.
@@ -76,6 +89,6 @@ mayoritas belum terdigitalisasi).
 5. **Parser belum menangani tanggal** ("kemarin jual 5 mie") — semua entri dicatat pada hari ini.
 
 ## Tautan
-- Repo GitHub: *(diisi saat fase push — belum di-push sesuai instruksi)*
+- Repo GitHub: https://github.com/Arif201501/warungku-ai *(repo dibuat 27 Nov 2026; push kode masih menunggu — lihat perintah push di laporan koordinator)*
 - Demo yang jalan: *(diisi saat fase deploy)*
 - Video demo 2–4 menit: *(fase lain — belum direkam)*
