@@ -43,7 +43,12 @@ export default function App() {
   useEffect(() => { saveState(state) }, [state])
   useEffect(() => { saveChat(chat) }, [chat])
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    if (tab === 'chat') {
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      // Pindah tab non-chat: kembali ke atas supaya kartu pertama tidak terpotong
+      window.scrollTo(0, 0)
+    }
   }, [chat, tab])
 
   const pushChat = (msgs) => setChat((c) => [...c, ...msgs])
